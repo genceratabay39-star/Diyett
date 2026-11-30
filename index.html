@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diyet Takip</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#2e7d4f">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f2f5f3;color:#1c2b22;padding-bottom:80px}
+header{background:#2e7d4f;color:#fff;padding:14px 16px;font-size:20px;font-weight:700}
+main{max-width:560px;margin:auto;padding:12px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:17px;margin:0 0 8px}
+label{display:block;font-size:14px;margin-top:8px}
+input,select,textarea,button{font:inherit;width:100%;padding:10px;border-radius:9px;border:1px solid #c5d1ca;margin-top:4px;background:#fff;color:inherit}
+button{background:#2e7d4f;color:#fff;border:0;font-weight:600}
+button.alt{background:#e3ece6;color:#1c2b22}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.big{font-size:48px;font-weight:800;text-align:center}
+.center{text-align:center}.neg{color:#c0392b}
+small{color:#5c6f63}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #e6ede9;padding:6px 0}
+.item button{width:auto;margin:0;padding:6px 12px}
+.glass{display:flex;flex-wrap:wrap;gap:6px}
+.glass button{width:44px;font-size:20px;padding:6px;background:#e3ece6}
+.glass button.on{background:#3b8ed6}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #d5ded8}
+nav button{background:none;color:#5c6f63;border-radius:0;margin:0;font-size:12px;padding:10px 2px}
+nav button.on{color:#2e7d4f;border-top:3px solid #2e7d4f}
+section{display:none}section.on{display:block}
+img.prev{max-width:100%;border-radius:10px;margin-top:8px}
+svg{width:100%;height:auto}
+</style>
+</head>
+<body>
+<header>🥗 Diyet Takip</header>
+<main>
+<section id="bugun">
+  <div class="card center"><small>Kalan kalori</small><div class="big" id="kalan">–</div><small id="ozet"></small></div>
+  <div class="card"><h2>🏃 Bugünkü aktivite</h2>
+    <small>Sabah planladığın veya yaptığın hareketi ekle, günlük hakkın artsın.</small>
+    <select id="akt"></select>
+    <label>Süre (dakika)<input id="sure" type="number" inputmode="numeric" min="1" max="600"></label>
+    <button id="aktEkle">Aktivite ekle</button><div id="aktListe"></div></div>
+  <div class="card"><h2>💧 Su</h2><div class="glass" id="su"></div><small id="suYazi"></small></div>
+</section>
+
+<section id="yemek">
+  <div class="card"><h2>📷 Tabağın fotoğrafı</h2>
+    <small>Sonuç yaklaşık bir tahmindir. Eklemeden önce düzeltebilirsin.</small>
+    <label>Kamerayla çek<input id="foto" type="file" accept="image/*" capture="environment"></label>
+    <label>Galeriden seç<input id="galeri" type="file" accept="image/*"></label>
+    <div id="fotoSonuc"></div></div>
+  <div class="card"><h2>🍽️ Yiyecek ekle</h2>
+    <select id="ogun"><option>Kahvaltı</option><option>Öğle</option><option>Akşam</option><option>Ara öğün</option></select>
+    <label>Listeden seç<select id="besin"></select></label>
+    <label>Kaç porsiyon?<input id="adet" type="number" inputmode="decimal" step="0.5" min="0.5" value="1"></label>
+    <button id="besinEkle">Ekle</button>
+    <label>Listede yoksa<input id="ozelAd" placeholder="Yiyecek adı"></label>
+    <input id="ozelKal" type="number" inputmode="numeric" placeholder="Toplam kalori">
+    <button class="alt" id="ozelEkle">Elle ekle</button></div>
+  <div class="card"><h2>Bugün yediklerin</h2><div id="yemekListe"></div></div>
+</section>
+
+<section id="liste">
+  <div class="card"><h2>📋 Haftalık diyet listesi</h2>
+    <select id="gun"></select><div id="plan"></div><small>Yazdıkların kendiliğinden kaydedilir.</small></div>
+</section>
+
+<section id="kilo">
+  <div class="card"><h2>⚖️ Kilo takibi</h2>
+    <input id="kg" type="number" inputmode="decimal" step="0.1" placeholder="Bugünkü kilo (kg)">
+    <button id="kgEkle">Kaydet</button><div id="grafik"></div><div id="kgListe"></div></div>
+  <div class="card"><h2>Boy-kilo endeksi</h2><div id="bki"></div></div>
+</section>
+
+<section id="ayar">
+  <div class="card"><h2>👤 Bilgilerim</h2>
+    <label>Cinsiyet<select id="cins"><option value="k">Kadın</option><option value="e">Erkek</option></select></label>
+    <label>Yaş<input id="yas" type="number" inputmode="numeric"></label>
+    <label>Boy (cm)<input id="boy" type="number" inputmode="numeric"></label>
+    <label>Kilo (kg)<input id="agirlik" type="number" inputmode="decimal" step="0.1"></label>
+    <label>Hedef<select id="hedef"><option value="ver">Kilo vermek</option><option value="koru">Kilomu korumak</option><option value="al">Kilo almak</option></select></label>
+    <button id="profilKaydet">Kaydet</button>
+    <small>Hesaplar yetişkinler için genel tahmindir; hamilelik, emzirme veya hastalık durumunda doktor ya da diyetisyene danış.</small></div>
+  <div class="card"><h2>🔑 Fotoğraf analizi anahtarı</h2>
+    <small>aistudio.google.com/apikey adresinden alınan Gemini API anahtarı. Yalnızca bu telefonda saklanır. Fotoğraflar Google'a gönderilir; ücretsiz kullanımda Google bunları ürünlerini geliştirmek için kullanabilir.</small>
+    <input id="anahtar" type="password" placeholder="API anahtarı" autocomplete="off">
+    <label>Model<input id="model"></label>
+    <button id="anahtarKaydet">Kaydet</button></div>
+  <div class="card"><h2>💾 Yedek</h2>
+    <button class="alt" id="yedekAl">Yedek indir</button>
+    <label>Yedek yükle<input id="yedekYukle" type="file" accept=".json,application/json"></label></div>
+</section>
+</main>
+<nav>
+<button data-s="bugun">🏠<br>Bugün</button><button data-s="yemek">🍽️<br>Yemek</button><button data-s="liste">📋<br>Liste</button><button data-s="kilo">⚖️<br>Kilo</button><button data-s="ayar">⚙️<br>Ayarlar</button>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
